@@ -5,9 +5,9 @@
 ## 1. Proyecto y enlaces
 
 - Proyecto: **Pomelo · Proyectos y horas**
-- Repositorio: `PEGAR_URL_DEL_REPOSITORIO`
-- GitHub Actions: `PEGAR_URL_DE_ACTIONS`
-- Aplicación publicada: `PEGAR_URL_DE_VERCEL`
+- Repositorio: https://github.com/icloud2004/is505-pomelo-examen
+- GitHub Actions: https://github.com/icloud2004/is505-pomelo-examen/actions
+- Aplicación publicada: https://pomelo-examen-builderday.vercel.app
 - Video: `PEGAR_URL_DEL_VIDEO_NO_LISTADO`
 - Commit mostrado en el video: ``
 
@@ -48,7 +48,7 @@ El workflow `.github/workflows/ci.yml` se activa en cada `push` y `pull_request`
 - `npm run build`
 - `docker build`
 
-La prueba propia verifica que el estado del presupuesto cambie de **En curso** a **Cerca del límite** y luego a **Presupuesto superado**. Si una prueba falla, el trabajo `verify` falla y el trabajo `deploy` no puede ejecutarse.
+La prueba propia verifica que el estado del presupuesto cambie de **En curso** a **Cerca del límite** y luego a **Presupuesto superado**. Si una prueba falla, el trabajo `Tests, build y Docker` falla y la rama `main` no acepta la fusión.
 
 Agrega capturas de una ejecución exitosa y, si es posible, de una ejecución fallida de prueba.
 

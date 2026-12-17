@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   verify:
-    name: Pruebas, compilación e imagen
+    name: Tests, build y Docker
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código
