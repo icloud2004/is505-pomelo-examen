@@ -48,7 +48,7 @@ El workflow `.github/workflows/ci.yml` se activa en cada `push` y `pull_request`
 - `npm run build`
 - `docker build`
 
-La prueba propia verifica que el estado del presupuesto cambie de **En curso** a **Cerca del límite** y luego a **Presupuesto superado**. Si una prueba falla, el trabajo `Tests, build y Docker` falla y la rama `main` no acepta la fusión.
+La prueba propia verifica que el estado del presupuesto cambie de **Dentro del presupuesto** a **Cerca del límite** y luego a **Presupuesto superado**. Si una prueba falla, el trabajo `Tests, build y Docker` falla y la rama `main` no acepta la fusión.
 
 Agrega capturas de una ejecución exitosa y, si es posible, de una ejecución fallida de prueba.
 
@@ -58,7 +58,7 @@ Vercel está conectado al repositorio y publica automáticamente la rama `main`.
 
 La mejora visible agregada muestra el estado del presupuesto de cada proyecto:
 
-- **En curso** por debajo del 80 %.
+- **Dentro del presupuesto** por debajo del 80 %.
 - **Cerca del límite** desde el 80 %.
 - **Presupuesto superado** por encima del 100 %.
 
