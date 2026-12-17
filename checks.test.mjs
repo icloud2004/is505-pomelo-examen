@@ -20,7 +20,7 @@ test('La cuenta atrás redondea hacia arriba y el tiempo extra hacia abajo', () 
 })
 test('El estado del presupuesto refleja el avance de las horas', () => {
   assert.equal(usagePercent(45, 10), 8)
-  assert.equal(budgetStatus(79).label, 'En curso')
+  assert.equal(budgetStatus(79).label, 'Dentro del presupuesto')
   assert.equal(budgetStatus(80).label, 'Cerca del límite')
   assert.equal(budgetStatus(101).label, 'Presupuesto superado')
 })
