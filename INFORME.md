@@ -1,0 +1,75 @@
+# Informe del examen práctico de DevOps
+
+> Plantilla de evidencias. Sustituye los marcadores, agrega capturas y exporta este archivo a PDF.
+
+## 1. Proyecto y enlaces
+
+- Proyecto: **Pomelo · Proyectos y horas**
+- Repositorio: `PEGAR_URL_DEL_REPOSITORIO`
+- GitHub Actions: `PEGAR_URL_DE_ACTIONS`
+- Aplicación publicada: `PEGAR_URL_DE_VERCEL`
+- Video: `PEGAR_URL_DEL_VIDEO_NO_LISTADO`
+- Commit mostrado en el video: ``
+
+## 2. Aplicación local y Supabase
+
+### Instalación y versiones
+
+Incluye una captura donde se vean `node --version`, `npm --version`, `docker --version` y `npm install`.
+
+### Formulario, API y base de datos
+
+1. En la aplicación local se registró el proyecto `Proyecto DevOps`.
+2. Se guardó una sesión ficticia de `45` minutos con la nota `Prueba local del examen`.
+3. La API respondió con la revisión actualizada.
+4. Supabase mostró el mismo proyecto, sesión y cantidad de minutos.
+
+Agrega capturas de cada punto.
+
+### Relación entre tablas
+
+El campo `sessions.projectId` referencia a `projects.id`. La relación también incluye el campo `space`, por lo que conecta cada sesión con el proyecto correcto dentro del espacio de trabajo del navegador. Al eliminar un proyecto, sus sesiones asociadas se eliminan mediante `ON DELETE CASCADE`.
+
+## 3. Contenedor local
+
+```text
+docker build -t pomelo-examen .
+docker run --rm -p 3000:3000 --env-file .env.local pomelo-examen
+```
+
+Incluye capturas de la construcción de la imagen, del contenedor en ejecución y de la misma sesión visible después de reiniciarlo. Los datos permanecen porque se almacenan en Supabase, no en el sistema de archivos efímero del contenedor.
+
+## 4. Integración continua
+
+El workflow `.github/workflows/ci.yml` se activa en cada `push` y `pull_request`. Ejecuta:
+
+- `npm ci`
+- `npm test`
+- `npm run build`
+- `docker build`
+
+La prueba propia verifica que el estado del presupuesto cambie de **En curso** a **Cerca del límite** y luego a **Presupuesto superado**. Si una prueba falla, el trabajo `verify` falla y el trabajo `deploy` no puede ejecutarse.
+
+Agrega capturas de una ejecución exitosa y, si es posible, de una ejecución fallida de prueba.
+
+## 5. Despliegue continuo
+
+La publicación a producción se ejecuta únicamente en `main` y depende de que `verify` termine correctamente. Vercel recibe las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en su configuración de producción.
+
+La mejora visible agregada muestra el estado del presupuesto de cada proyecto:
+
+- **En curso** por debajo del 80 %.
+- **Cerca del límite** desde el 80 %.
+- **Presupuesto superado** por encima del 100 %.
+
+Incluye capturas de la versión anterior, el cambio local, el commit, el push, las pruebas, el despliegue y la versión pública.
+
+## 6. Guion del video
+
+1. Mostrar la versión pública antes de la mejora.
+2. Mostrar el cambio local del estado del presupuesto.
+3. Ejecutar `git status`, `git add`, `git commit` y `git push`.
+4. Seguir el mismo commit en GitHub Actions.
+5. Mostrar el despliegue exitoso en Vercel.
+6. Abrir la URL pública, recargar y probar el formulario.
+7. Mostrar el dato guardado en Supabase.
