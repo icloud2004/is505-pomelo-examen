@@ -1,4 +1,4 @@
-name: CI y despliegue continuo
+name: CI de calidad
 
 on:
   push:
@@ -32,32 +32,3 @@ jobs:
 
       - name: Construir imagen Docker
         run: docker build --tag pomelo-examen:${{ github.sha }} .
-
-  deploy:
-    name: Publicar en Vercel
-    needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    steps:
-      - name: Descargar código
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Vincular proyecto Vercel
-        run: npx vercel@latest link --yes --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN"
-
-      - name: Preparar entorno de producción
-        run: npx vercel@latest pull --yes --environment=production --token "$VERCEL_TOKEN"
-
-      - name: Construir y publicar versión aprobada
-        run: |
-          npx vercel@latest build --prod --token "$VERCEL_TOKEN"
-          npx vercel@latest deploy --prebuilt --prod --token "$VERCEL_TOKEN"

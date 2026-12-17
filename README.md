@@ -30,9 +30,9 @@ docker run --rm -p 3000:3000 --env-file .env.local pomelo-examen
 
 ## CI/CD
 
-El workflow `.github/workflows/ci.yml` ejecuta pruebas, compilación e imagen Docker en cada push y pull request. Al hacer push a `main`, el trabajo de publicación depende de esas verificaciones y despliega la versión aprobada en Vercel.
+El workflow `.github/workflows/ci.yml` ejecuta pruebas, compilación e imagen Docker en cada push y pull request. Vercel está conectado al repositorio y despliega automáticamente la rama `main`. La rama `main` debe exigir la comprobación `Pruebas, compilación e imagen`, por lo que una prueba fallida impide fusionar y publicar el cambio.
 
-Para habilitar el despliegue, configura en GitHub los secretos `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`. En Vercel configura las variables de producción `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`.
+En Vercel están configuradas las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` para producción, preview y desarrollo.
 
 Consulta [INFORME.md](INFORME.md) para la lista de evidencias del examen.
 

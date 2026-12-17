@@ -54,7 +54,7 @@ Agrega capturas de una ejecución exitosa y, si es posible, de una ejecución fa
 
 ## 5. Despliegue continuo
 
-La publicación a producción se ejecuta únicamente en `main` y depende de que `verify` termine correctamente. Vercel recibe las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en su configuración de producción.
+Vercel está conectado al repositorio y publica automáticamente la rama `main`. La rama `main` exige que el trabajo `verify` termine correctamente antes de aceptar una fusión. Vercel recibe las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en sus entornos de producción, preview y desarrollo.
 
 La mejora visible agregada muestra el estado del presupuesto de cada proyecto:
 
