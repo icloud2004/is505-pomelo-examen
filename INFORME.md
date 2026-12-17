@@ -5,9 +5,9 @@
 ## 1. Proyecto y enlaces
 
 - Proyecto: **Pomelo · Proyectos y horas**
-- Repositorio: `PEGAR_URL_DEL_REPOSITORIO`
-- GitHub Actions: `PEGAR_URL_DE_ACTIONS`
-- Aplicación publicada: `PEGAR_URL_DE_VERCEL`
+- Repositorio: https://github.com/icloud2004/is505-pomelo-examen
+- GitHub Actions: https://github.com/icloud2004/is505-pomelo-examen/actions
+- Aplicación publicada: https://pomelo-examen-builderday.vercel.app
 - Video: `PEGAR_URL_DEL_VIDEO_NO_LISTADO`
 - Commit mostrado en el video: ``
 
